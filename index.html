@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUTHERFORD — Premium Workspace Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,680;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12140f;
+    --paper:#f4f1e6;
+    --paper-dim:#e9e4d4;
+    --brass:#b5883a;
+    --brass-deep:#8a651f;
+    --lake:#2f4a43;
+    --lake-deep:#1c2f2a;
+    --line: rgba(18,20,15,0.14);
+    --line-strong: rgba(18,20,15,0.28);
+    --shadow: 0 12px 30px rgba(18,20,15,0.10);
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(244,241,230,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0;}
+  .brand{
+    font-family:var(--display); font-weight:680; font-size:1.15rem; letter-spacing:0.01em;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .brand span{font-family:var(--mono); font-size:0.6rem; color:var(--brass-deep); letter-spacing:0.16em; text-transform:uppercase;}
+  nav ul{list-style:none; display:flex; gap:28px; margin:0; padding:0; font-size:0.92rem;}
+  nav ul a{color:var(--ink); opacity:0.75; transition:opacity .2s;}
+  nav ul a:hover{opacity:1;}
+  .nav-cta{
+    font-family:var(--mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em;
+    background:var(--ink); color:var(--paper); padding:10px 18px; border-radius:2px;
+    border:1px solid var(--ink);
+  }
+  .navlinks{display:flex; align-items:center; gap:28px;}
+  .menu-btn{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-btn span{display:block; width:22px; height:2px; background:var(--ink); margin:5px 0;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{
+    padding:88px 0 64px;
+    display:grid; grid-template-columns:1.25fr 0.9fr; gap:40px; align-items:end;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.18em;
+    color:var(--brass-deep); margin:0 0 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--brass-deep); display:inline-block;}
+  h1{
+    font-family:var(--display); font-weight:560; font-size:clamp(2.6rem, 5.4vw, 4.6rem);
+    line-height:0.98; margin:0 0 22px; letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic; font-weight:500; color:var(--lake);}
+  .hero-sub{font-size:1.08rem; max-width:46ch; opacity:0.82; margin:0 0 30px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em;
+    padding:14px 24px; border-radius:2px; display:inline-flex; align-items:center; gap:10px;
+    cursor:pointer; border:1px solid var(--ink); transition:transform .18s ease, background .18s ease, color .18s ease;
+  }
+  .btn-solid{background:var(--ink); color:var(--paper);}
+  .btn-solid:hover{transform:translateY(-2px); background:var(--lake-deep); border-color:var(--lake-deep);}
+  .btn-ghost{background:transparent; color:var(--ink);}
+  .btn-ghost:hover{transform:translateY(-2px); background:var(--ink); color:var(--paper);}
+
+  .hero-panel{
+    background:var(--lake-deep); color:var(--paper);
+    border-radius:2px; padding:26px; position:relative; box-shadow:var(--shadow);
+    font-family:var(--mono);
+  }
+  .hero-panel .label{font-size:0.68rem; text-transform:uppercase; letter-spacing:0.14em; opacity:0.6;}
+  .hero-panel .big{font-family:var(--display); font-size:2.4rem; font-weight:560; margin:6px 0 2px;}
+  .hero-panel .rows{margin-top:18px; display:flex; flex-direction:column; gap:10px; border-top:1px solid rgba(244,241,230,0.18); padding-top:16px;}
+  .hero-panel .row{display:flex; justify-content:space-between; font-size:0.85rem;}
+  .hero-panel .row b{font-weight:500; opacity:0.85;}
+
+  .hero-strip{
+    border-top:1px solid var(--line); padding:18px 0;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px 30px;
+    font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.65;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:84px 0;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:44px; flex-wrap:wrap;}
+  .kicker{font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.16em; color:var(--brass-deep); margin:0 0 12px;}
+  h2{font-family:var(--display); font-weight:560; font-size:clamp(1.8rem, 3.2vw, 2.6rem); margin:0; letter-spacing:-0.01em;}
+  .section-note{max-width:34ch; font-size:0.95rem; opacity:0.7; margin:0;}
+
+  /* ---------- Features ---------- */
+  .features-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;}
+  .feature{padding:28px; border:1px solid var(--line-strong); border-radius:2px; background:var(--paper); transition:transform .2s ease, box-shadow .2s ease;}
+  .feature:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .feature h3{font-family:var(--display); font-weight:560; font-size:1.3rem; margin:0 0 12px;}
+  .feature p{font-size:0.95rem; opacity:0.75; margin:0; line-height:1.6;}
+
+  /* ---------- Plans ---------- */
+  .plans-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;}
+  .plan{
+    border:1px solid var(--line-strong); border-radius:2px; padding:30px 26px; background:var(--paper);
+    display:flex; flex-direction:column; position:relative; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .plan:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .plan.featured{background:var(--lake-deep); color:var(--paper); border-color:var(--lake-deep);}
+  .plan-tag{font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; opacity:0.55; margin-bottom:14px;}
+  .plan h3{font-family:var(--display); font-weight:560; font-size:1.5rem; margin:0 0 6px;}
+  .plan .price{font-family:var(--mono); font-size:1.6rem; margin:0 0 20px;}
+  .plan .price sup{font-size:0.7rem; opacity:0.6; font-weight:400;}
+  .plan ul{list-style:none; margin:0 0 26px; padding:0; flex:1; font-size:0.88rem;}
+  .plan ul li{padding:8px 0; border-top:1px solid var(--line); display:flex; gap:10px;}
+  .plan.featured ul li{border-top-color:rgba(244,241,230,0.18);}
+  .plan ul li::before{content:'—'; opacity:0.5;}
+  .plan .btn{justify-content:center; width:100%;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .about-content h3{font-family:var(--display); font-weight:560; font-size:1.8rem; margin:0 0 18px;}
+  .about-content p{font-size:0.98rem; opacity:0.8; margin:0 0 16px; line-height:1.7;}
+  .about-image{
+    width:100%; aspect-ratio:1; background:linear-gradient(135deg, var(--lake) 0%, var(--brass) 100%);
+    border-radius:2px; display:flex; align-items:center; justify-content:center;
+    color:var(--paper); font-family:var(--display); font-size:1.5rem;
+  }
+
+  /* ---------- Contact/Inquiry form ---------- */
+  .inquiry{background:var(--ink); color:var(--paper);}
+  .inquiry .kicker{color:#d7b877;}
+  .inquiry .section-note{color:rgba(244,241,230,0.65);}
+  .form-shell{
+    display:grid; grid-template-columns:1fr 1.3fr; gap:48px;
+    border:1px solid rgba(244,241,230,0.18); border-radius:2px; overflow:hidden;
+  }
+  .form-side{padding:38px; background:rgba(244,241,230,0.04);}
+  .form-side h3{font-family:var(--display); font-weight:560; font-size:1.4rem; margin:0 0 14px;}
+  .form-side p{font-size:0.9rem; opacity:0.7; margin:0 0 24px;}
+  .form-side .contact-row{display:flex; flex-direction:column; gap:14px; font-family:var(--mono); font-size:0.85rem;}
+  .form-side .contact-row a{opacity:0.85;}
+  .form-side .contact-row div span{display:block; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; opacity:0.5; margin-bottom:4px;}
+  form{padding:38px 38px 38px 0;}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .field{display:flex; flex-direction:column; gap:8px; margin-bottom:18px;}
+  .field.full{grid-column:1/-1;}
+  label{font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; opacity:0.65;}
+  input, select, textarea{
+    background:transparent; border:none; border-bottom:1px solid rgba(244,241,230,0.32);
+    color:var(--paper); font-family:var(--body); font-size:0.95rem; padding:9px 2px; outline:none;
+    transition:border-color .18s ease;
+  }
+  input::placeholder, textarea::placeholder{color:rgba(244,241,230,0.35);}
+  input:focus, select:focus, textarea:focus{border-color:#d7b877;}
+  select option{color:#12140f;}
+  textarea{resize:vertical; min-height:70px;}
+  .submit-row{display:flex; align-items:center; gap:18px; margin-top:8px; flex-wrap:wrap;}
+  .submit-row .btn-solid{background:#d7b877; color:#12140f; border-color:#d7b877;}
+  .submit-row .btn-solid:hover{background:var(--paper); border-color:var(--paper);}
+  .form-msg{font-family:var(--mono); font-size:0.78rem; opacity:0; transform:translateY(4px); transition:opacity .3s ease, transform .3s ease;}
+  .form-msg.show{opacity:0.85; transform:translateY(0);}
+  .form-msg.err{color:#e08a6a;}
+  .form-msg.ok{color:#8fd0a0;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:44px 0; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; font-size:0.85rem;}
+  .foot-grid .brand{margin-bottom:8px;}
+  footer .cols{display:flex; gap:60px; flex-wrap:wrap;}
+  footer .cols div span{display:block; font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; opacity:0.5; margin-bottom:10px;}
+  footer .cols div p{margin:0; opacity:0.75; line-height:1.7;}
+  .fineprint{margin-top:32px; padding-top:20px; border-top:1px solid var(--line); font-family:var(--mono); font-size:0.68rem; opacity:0.5; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  @media (max-width: 880px){
+    nav ul{display:none;}
+    .menu-btn{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .plans-grid{grid-template-columns:1fr;}
+    .features-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .form-shell{grid-template-columns:1fr;}
+    form{padding:0 28px 28px;}
+    .form-side{padding:28px;}
+    .form-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">RUTHERFORD <span>Premium Workspace</span></div>
+    <div class="navlinks">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Get started</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">Welcome to RUTHERFORD</p>
+      <h1>Professional workspace<br>designed for <em>excellence</em><br>and collaboration.</h1>
+      <p class="hero-sub">Premium workspace solutions tailored for modern teams. Experience a new standard of professionalism combined with cutting-edge facilities and unparalleled service.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-solid">Reserve now</a>
+        <a href="#plans" class="btn btn-ghost">Explore plans</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <p class="label">Why choose us</p>
+      <p class="big">Premium Quality</p>
+      <p class="label" style="margin-top:-6px;">Exceptional Service</p>
+      <div class="rows">
+        <div class="row"><span>Private offices</span><b>Available</b></div>
+        <div class="row"><span>Meeting rooms</span><b>24/7 Access</b></div>
+        <div class="row"><span>Support</span><b>Dedicated team</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero-strip">
+    <span>Premium facilities</span>
+    <span>Expert support</span>
+    <span>Flexible terms</span>
+    <span>Global network</span>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">What we offer</p>
+        <h2>Built for success.</h2>
+      </div>
+      <p class="section-note">Everything you need to work productively and professionally.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature">
+        <h3>High-speed connectivity</h3>
+        <p>Gigabit internet with redundant backup systems ensures your team stays connected 24/7 without interruptions.</p>
+      </div>
+      <div class="feature">
+        <h3>World-class facilities</h3>
+        <p>State-of-the-art meeting rooms, call booths, and collaborative spaces designed for productivity and innovation.</p>
+      </div>
+      <div class="feature">
+        <h3>Professional support</h3>
+        <p>Dedicated account managers and support staff available around the clock to ensure your needs are always met.</p>
+      </div>
+      <div class="feature">
+        <h3>Strategic locations</h3>
+        <p>Located in prime business districts with excellent transportation links and easy access for clients and partners.</p>
+      </div>
+      <div class="feature">
+        <h3>Flexible membership</h3>
+        <p>Choose from day passes, monthly memberships, or long-term leases tailored to your specific requirements.</p>
+      </div>
+      <div class="feature">
+        <h3>Community &amp; networking</h3>
+        <p>Join a vibrant community of professionals with regular events, workshops, and networking opportunities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Membership</p>
+        <h2>Choose your perfect plan.</h2>
+      </div>
+      <p class="section-note">All plans include high-speed WiFi, printing credits, and access to premium facilities.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan">
+        <p class="plan-tag">Flexible</p>
+        <h3>Day Pass</h3>
+        <p class="price">$49<sup>/ day</sup></p>
+        <ul>
+          <li>Any open workspace</li>
+          <li>2 hrs meeting room credit</li>
+          <li>Premium coffee &amp; tea</li>
+          <li>High-speed WiFi</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Book now</a>
+      </div>
+      <div class="plan featured">
+        <p class="plan-tag">Most popular</p>
+        <h3>Monthly</h3>
+        <p class="price">$399<sup>/ mo</sup></p>
+        <ul>
+          <li>Dedicated desk</li>
+          <li>Storage locker</li>
+          <li>20 hrs meeting room credit</li>
+          <li>Mail &amp; courier handling</li>
+        </ul>
+        <a href="#contact" class="btn btn-solid" style="background:#d7b877; color:#12140f; border-color:#d7b877;">Get started</a>
+      </div>
+      <div class="plan">
+        <p class="plan-tag">Teams</p>
+        <h3>Private Office</h3>
+        <p class="price">$1,299<sup>/ mo</sup></p>
+        <ul>
+          <li>Fully equipped office</li>
+          <li>Custom branding</li>
+          <li>Unlimited meeting rooms</li>
+          <li>Dedicated IT support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Contact sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">About us</p>
+        <h2>Redefining workspace.</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-content">
+        <h3>A new standard in professional workspace</h3>
+        <p>At RUTHERFORD, we believe that the right environment empowers teams to achieve extraordinary results. Our spaces are thoughtfully designed with attention to every detail — from ergonomic furniture to natural lighting and acoustic design.</p>
+        <p>With over a decade of experience creating premium workspaces globally, we understand what successful teams need. We combine modern facilities with personalized service to create an environment where work becomes inspiration.</p>
+        <p>Join hundreds of companies that have transformed their productivity with RUTHERFORD.</p>
+      </div>
+      <div class="about-image">
+        ✦ Excellence ✦
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="inquiry">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Get in touch</p>
+        <h2>Ready to elevate your workspace?</h2>
+      </div>
+      <p class="section-note">Let's discuss how RUTHERFORD can support your team's success.</p>
+    </div>
+    <div class="form-shell">
+      <div class="form-side">
+        <h3>Contact information</h3>
+        <p>Reach out to our team for inquiries, bookings, or custom solutions.</p>
+        <div class="contact-row">
+          <div>
+            <span>Email</span>
+            <a href="mailto:hello@rutherford.co">hello@rutherford.co</a>
+          </div>
+          <div>
+            <span>Phone</span>
+            <a href="tel:+1-800-RUTH-FORD">+1 (800) 788-4367</a>
+          </div>
+          <div>
+            <span>Website</span>
+            <a href="https://rutherford.co">rutherford.co</a>
+          </div>
+        </div>
+      </div>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" placeholder="Company name">
+          </div>
+          <div class="field">
+            <label for="plan">Interested plan</label>
+            <select id="plan" name="plan" required>
+              <option value="">Select a plan</option>
+              <option value="day-pass">Day Pass</option>
+              <option value="monthly">Monthly Membership</option>
+              <option value="private-office">Private Office</option>
+              <option value="custom">Custom Solution</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us more about your needs..."></textarea>
+          </div>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-solid">Send inquiry</button>
+          <span class="form-msg" id="formMsg"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">RUTHERFORD <span>Premium Workspace</span></div>
+        <p style="opacity:0.6; max-width:40ch;">Elevating workspace culture through premium facilities and exceptional service.</p>
+      </div>
+      <div class="cols">
+        <div>
+          <span>Product</span>
+          <p><a href="#plans">Plans &amp; pricing</a></p>
+          <p><a href="#features">Features</a></p>
+          <p><a href="#about">About us</a></p>
+        </div>
+        <div>
+          <span>Company</span>
+          <p><a href="#contact">Contact</a></p>
+          <p><a href="#">Blog</a></p>
+          <p><a href="#">Careers</a></p>
+        </div>
+        <div>
+          <span>Legal</span>
+          <p><a href="#">Privacy policy</a></p>
+          <p><a href="#">Terms of service</a></p>
+          <p><a href="#">Cookies</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="fineprint">
+      <span>&copy; 2024 RUTHERFORD. All rights reserved.</span>
+      <span>Designed &amp; built for excellence</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(event) {
+  event.preventDefault();
+  const formMsg = document.getElementById('formMsg');
+  
+  // Get form data
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const company = document.getElementById('company').value;
+  const plan = document.getElementById('plan').value;
+  const message = document.getElementById('message').value;
+  
+  // Simulate form submission
+  formMsg.textContent = 'Sending your inquiry...';
+  formMsg.className = 'form-msg show';
+  
+  setTimeout(() => {
+    formMsg.textContent = '✓ Thank you! We'll be in touch soon.';
+    formMsg.className = 'form-msg show ok';
+    event.target.reset();
+    
+    setTimeout(() => {
+      formMsg.className = 'form-msg';
+    }, 4000);
+  }, 1000);
+}
+
+// Mobile menu toggle
+document.querySelector('.menu-btn').addEventListener('click', function() {
+  const navUl = document.querySelector('nav ul');
+  navUl.style.display = navUl.style.display === 'none' ? 'flex' : 'none';
+});
+</script>
+
+</body>
+</html>
